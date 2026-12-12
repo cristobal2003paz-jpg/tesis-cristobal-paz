@@ -1,0 +1,49 @@
+# Fuentes sin limpiar (copiadas desde el PC; nunca al repo)
+_fuentes/
+
+# Credenciales y configuración local
+*.env
+.env*
+secrets*
+*credenciales*
+*appkey*
+*.pem
+*.key
+token*.json
+client_secret*.json
+
+# Datos completos y artefactos pesados (solo va la muestra en datos/muestra/)
+datos/crudos/
+datos_csv*/
+runs/
+*.onnx
+*.joblib
+*.pkl
+*.h5
+*.keras
+
+# MATLAB / Simulink
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# AutoCAD
+*.bak
+*.dwl
+*.dwl2
+*.sv$
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

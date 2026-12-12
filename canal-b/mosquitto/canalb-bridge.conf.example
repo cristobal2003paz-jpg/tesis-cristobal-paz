@@ -1,0 +1,25 @@
+# Puente del Canal B: broker en la nube -> Mosquitto local del nodo de borde.
+# Copiar a /etc/mosquitto/conf.d/canalb-bridge.conf y reemplazar los <...>.
+# Todo lo que llega al broker remoto se republica en local con el prefijo canalB/.
+
+connection canalb-remoto
+address <broker-en-la-nube>:8883
+bridge_protocol_version mqttv311
+bridge_capath /etc/ssl/certs/
+bridge_insecure false
+
+remote_clientid <id-del-puente>
+remote_username <usuario-de-solo-suscripcion>
+remote_password <contraseña>
+
+# Solo de entrada: nada del Canal A sale a internet
+topic # in 0 canalB/ ""
+
+cleansession false
+restart_timeout 10
+
+# Obligatorio con un usuario remoto de solo suscripción:
+# evita que Mosquitto publique el Will del puente en el broker remoto (not authorised)
+notifications true
+notifications_local_only true
+notification_topic edge/bridge/estado
